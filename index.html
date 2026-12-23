@@ -275,14 +275,18 @@
     }
     .dl-btn:hover { border-color: var(--electric); color: var(--electric-glow); }
 
-    /* Section 02: Motion & Morph GIF */
+    /* Section 02: Motion & Morph GIF (Bracket-Synced Shutter Mask + Spring Physics) */
     .morph-svg { width: 100%; max-width: 680px; height: auto; display: block; margin: 0 auto; }
-    .morph-bracket-left, .morph-bracket-right { transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
-    .morph-letters-left, .morph-letters-right { transition: opacity 0.45s ease 0.15s, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
-    .morph-svg.collapsed .morph-bracket-left { transform: translateX(183px); }
-    .morph-svg.collapsed .morph-bracket-right { transform: translateX(-301px); }
-    .morph-svg.collapsed .morph-letters-left { opacity: 0; transform: translateX(48px); transition: opacity 0.25s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
-    .morph-svg.collapsed .morph-letters-right { opacity: 0; transform: translateX(-48px); transition: opacity 0.25s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .morph-bracket-left, .morph-bracket-right { transition: transform 0.68s cubic-bezier(0.34, 1.28, 0.64, 1); }
+    .morph-clip-rect { transition: x 0.68s cubic-bezier(0.34, 1.28, 0.64, 1), width 0.68s cubic-bezier(0.34, 1.28, 0.64, 1); }
+    .morph-letters-left, .morph-letters-right { transition: transform 0.68s cubic-bezier(0.34, 1.28, 0.64, 1); }
+    .morph-spider { transform-origin: 301px 96px; transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .morph-svg.collapsed .morph-bracket-left { transform: translateX(183px); transition-timing-function: cubic-bezier(0.55, 0.06, 0.68, 0.19); transition-duration: 0.42s; }
+    .morph-svg.collapsed .morph-bracket-right { transform: translateX(-301px); transition-timing-function: cubic-bezier(0.55, 0.06, 0.68, 0.19); transition-duration: 0.42s; }
+    .morph-svg.collapsed .morph-clip-rect { x: 237px; width: 128px; transition-timing-function: cubic-bezier(0.55, 0.06, 0.68, 0.19); transition-duration: 0.42s; }
+    .morph-svg.collapsed .morph-letters-left { transform: translateX(32px); transition-duration: 0.42s; }
+    .morph-svg.collapsed .morph-letters-right { transform: translateX(-32px); transition-duration: 0.42s; }
+    .morph-svg.collapsed .morph-spider { transform: scale(0.97); }
 
     .gif-preview { width: 100%; border-radius: 10px; border: 1px solid var(--border); display: block; }
 
@@ -552,34 +556,43 @@
         <div class="card">
           <div class="card-label"><span>Interactive Vector Morph</span><span>1:1 Rail</span></div>
           <svg class="morph-svg" id="morphSvg" viewBox="0 0 720 200" fill="none" aria-label="Interactive Morph">
+            <defs>
+              <clipPath id="shutterClip">
+                <rect class="morph-clip-rect" x="54" y="0" width="612" height="200" />
+              </clipPath>
+            </defs>
+            <g clip-path="url(#shutterClip)">
+              <g class="morph-letters-left" fill="currentColor">
+                <path d="M70 132 V60 H81 L106 112 V60 H116 V132 H105 L80 80 V132 Z"/>
+                <path d="M128 60 H172 V70 H138 V91 H166 V101 H138 V122 H172 V132 H128 Z"/>
+                <path d="M184 60 H232 V70 H213 V132 H203 V70 H184 Z"/>
+              </g>
+              <g class="morph-letters-right" fill="currentColor">
+                <path d="M370 60 H414 V70 H380 V91 H408 V101 H380 V122 H414 V132 H370 Z"/>
+                <path fill-rule="evenodd" d="M426 132 L442 60 H458 L474 132 H463 L459 113 H441 L437 132 Z M443 103 H457 L450 72 Z"/>
+                <path d="M486 60 H497 L510 118 L523 60 H534 L517 132 H503 Z"/>
+                <path d="M546 60 H590 V70 H556 V91 H584 V101 H556 V122 H590 V132 H546 Z"/>
+                <path fill-rule="evenodd" d="M602 60 H638 L648 70 V91 L638 100 L650 132 H638 L627 102 H612 V132 H602 Z M612 70 V92 H634 L638 88 V74 L634 70 Z"/>
+              </g>
+            </g>
+            <g class="morph-spider">
+              <g transform="translate(181, 0)">
+                <polygon points="74,36 65,44 65,78 95,96 65,114 65,148 74,156 74,120 105,96 74,72" fill="var(--electric-glow)"/>
+                <polygon points="166,36 175,44 175,78 145,96 175,114 175,148 166,156 166,120 135,96 166,72" fill="var(--electric-glow)"/>
+                <polygon points="82,38 91,38 91,68 158,118 158,154 149,154 149,124 82,74" fill="currentColor"/>
+                <polygon points="158,38 149,38 149,68 82,118 82,154 91,154 91,124 158,74" fill="currentColor"/>
+                <polygon points="82,38 82,34 103,13 103,26 91,38" fill="var(--electric-glow)"/>
+                <polygon points="158,38 158,34 137,13 137,26 149,38" fill="var(--electric-glow)"/>
+                <polygon points="82,154 82,158 103,179 103,166 91,154" fill="var(--electric-glow)"/>
+                <polygon points="158,154 158,158 137,179 137,166 149,154" fill="var(--electric-glow)"/>
+                <polygon points="116,92 104,76 104,52 111,42 111,73 120,86 120,92" fill="currentColor"/>
+                <polygon points="124,92 136,76 136,52 129,42 129,73 120,86 120,92" fill="currentColor"/>
+                <polygon points="111,51 120,48 129,51 129,57 120,54 111,57" fill="var(--electric-glow)"/>
+                <polygon points="120,111 129,120 129,146 120,155 111,146 111,120" fill="var(--electric-glow)"/>
+                <polygon points="114,98 100,115 100,151 114,165 117,158 107,148 107,118 120,105 133,118 133,148 123,158 126,165 140,151 140,115 126,98" fill="currentColor"/>
+              </g>
+            </g>
             <polygon class="morph-bracket-left" points="54,60 18,96 54,132 54,117 33,96 54,75" fill="currentColor"/>
-            <g class="morph-letters-left" fill="currentColor">
-              <path d="M70 132 V60 H81 L106 112 V60 H116 V132 H105 L80 80 V132 Z"/>
-              <path d="M128 60 H172 V70 H138 V91 H166 V101 H138 V122 H172 V132 H128 Z"/>
-              <path d="M184 60 H232 V70 H213 V132 H203 V70 H184 Z"/>
-            </g>
-            <g transform="translate(181, 0)">
-              <polygon points="74,36 65,44 65,78 95,96 65,114 65,148 74,156 74,120 105,96 74,72" fill="var(--electric-glow)"/>
-              <polygon points="166,36 175,44 175,78 145,96 175,114 175,148 166,156 166,120 135,96 166,72" fill="var(--electric-glow)"/>
-              <polygon points="82,38 91,38 91,68 158,118 158,154 149,154 149,124 82,74" fill="currentColor"/>
-              <polygon points="158,38 149,38 149,68 82,118 82,154 91,154 91,124 158,74" fill="currentColor"/>
-              <polygon points="82,38 82,34 103,13 103,26 91,38" fill="var(--electric-glow)"/>
-              <polygon points="158,38 158,34 137,13 137,26 149,38" fill="var(--electric-glow)"/>
-              <polygon points="82,154 82,158 103,179 103,166 91,154" fill="var(--electric-glow)"/>
-              <polygon points="158,154 158,158 137,179 137,166 149,154" fill="var(--electric-glow)"/>
-              <polygon points="116,92 104,76 104,52 111,42 111,73 120,86 120,92" fill="currentColor"/>
-              <polygon points="124,92 136,76 136,52 129,42 129,73 120,86 120,92" fill="currentColor"/>
-              <polygon points="111,51 120,48 129,51 129,57 120,54 111,57" fill="var(--electric-glow)"/>
-              <polygon points="120,111 129,120 129,146 120,155 111,146 111,120" fill="var(--electric-glow)"/>
-              <polygon points="114,98 100,115 100,151 114,165 117,158 107,148 107,118 120,105 133,118 133,148 123,158 126,165 140,151 140,115 126,98" fill="currentColor"/>
-            </g>
-            <g class="morph-letters-right" fill="currentColor">
-              <path d="M370 60 H414 V70 H380 V91 H408 V101 H380 V122 H414 V132 H370 Z"/>
-              <path fill-rule="evenodd" d="M426 132 L442 60 H458 L474 132 H463 L459 113 H441 L437 132 Z M443 103 H457 L450 72 Z"/>
-              <path d="M486 60 H497 L510 118 L523 60 H534 L517 132 H503 Z"/>
-              <path d="M546 60 H590 V70 H556 V91 H584 V101 H556 V122 H590 V132 H546 Z"/>
-              <path fill-rule="evenodd" d="M602 60 H638 L648 70 V91 L638 100 L650 132 H638 L627 102 H612 V132 H602 Z M612 70 V92 H634 L638 88 V74 L634 70 Z"/>
-            </g>
             <polygon class="morph-bracket-right" points="666,60 702,96 666,132 666,117 687,96 666,75" fill="currentColor"/>
           </svg>
         </div>

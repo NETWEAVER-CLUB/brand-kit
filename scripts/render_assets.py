@@ -61,8 +61,13 @@ LETTERS_RIGHT = [
     [(625,100),(637,100),(650,132),(638,132)],
 ]
 
-def xform(pts, scale, dx=0, dy=0):
-    return [((x + dx) * scale, (y + dy) * scale) for (x, y) in pts]
+def xform(pts, scale, dx=0, dy=0, pulse=1.0, cx=301.0, cy=96.0):
+    out = []
+    for (x, y) in pts:
+        px = (x + dx - cx) * pulse + cx if pulse != 1.0 else (x + dx)
+        py = (y + dy - cy) * pulse + cy if pulse != 1.0 else (y + dy)
+        out.append((px * scale, py * scale))
+    return out
 
 def render_mark_png(size, path, dark=True, rounded_bg=False):
     ss = 4
@@ -91,8 +96,8 @@ def render_mark_png(size, path, dark=True, rounded_bg=False):
     out = img.resize((size, size), Image.Resampling.LANCZOS)
     out.save(path, "PNG")
 
-def render_wordmark_frame(width, height, dark=True, t=1.0):
-    """t=0.0 is collapsed <🕷>, t=1.0 is expanded <NET🕷EAVER>."""
+def render_wordmark_frame(width, height, dark=True, t=1.0, pulse=1.0):
+    """t=0.0 is collapsed <🕷>, t=1.0 is expanded <NET🕷EAVER>. Letters are strictly shutter-masked between < and >."""
     ss = 2
     w, h = width * ss, height * ss
     bg = DARK_BG if dark else LIGHT_BG
@@ -100,56 +105,75 @@ def render_wordmark_frame(width, height, dark=True, t=1.0):
     blue = DARK_BLUE if dark else LIGHT_BLUE
 
     img = Image.new("RGB", (w, h), bg)
-    draw = ImageDraw.Draw(img)
-
     scale = w / 720.0
     dy = (h / scale - 200.0) / 2.0
 
-    # Spider anchored at x=181
-    for pts, kind in SPIDER_POLYS:
-        draw.polygon(xform(pts, scale, 181, dy), fill=blue if kind == "blue" else struct)
-
-    # Letters reveal via opacity blend + slight slide
-    alpha = max(0.0, min(1.0, (t - 0.2) / 0.8))
-    if alpha > 0.02:
-        l_col = tuple(int(bg[i] + (struct[i] - bg[i]) * alpha) for i in range(3))
-        slide_l = (1.0 - t) * 48.0
-        slide_r = -(1.0 - t) * 48.0
-        for pts in LETTERS_LEFT:
-            draw.polygon(xform(pts, scale, slide_l, dy), fill=l_col)
-        for pts in LETTERS_RIGHT:
-            draw.polygon(xform(pts, scale, slide_r, dy), fill=l_col)
-
-    # Brackets slide smoothly
     bx_l = (1.0 - t) * 183.0
     bx_r = -(1.0 - t) * 301.0
+
+    # Strict bracket-synced shutter mask [clip_l, clip_r]
+    clip_l = int(round((54.0 + bx_l) * scale))
+    clip_r = int(round((666.0 + bx_r) * scale))
+    if clip_r > clip_l + 2 and t > 0.03:
+        letter_layer = Image.new("RGB", (w, h), bg)
+        ldraw = ImageDraw.Draw(letter_layer)
+        slide_l = (1.0 - t) * 32.0
+        slide_r = -(1.0 - t) * 32.0
+        for pts in LETTERS_LEFT:
+            ldraw.polygon(xform(pts, scale, slide_l, dy), fill=struct)
+        for pts in LETTERS_RIGHT:
+            ldraw.polygon(xform(pts, scale, slide_r, dy), fill=struct)
+        cropped = letter_layer.crop((max(0, clip_l), 0, min(w, clip_r), h))
+        img.paste(cropped, (max(0, clip_l), 0))
+
+    draw = ImageDraw.Draw(img)
+    # Spider anchored at (301, 96) with optional micro-pulse
+    for pts, kind in SPIDER_POLYS:
+        draw.polygon(xform(pts, scale, 181, dy, pulse=pulse, cx=301.0, cy=96.0 + dy), fill=blue if kind == "blue" else struct)
+
+    # Brackets on top
     draw.polygon(xform(LEFT_BRACKET, scale, bx_l, dy), fill=struct)
     draw.polygon(xform(RIGHT_BRACKET, scale, bx_r, dy), fill=struct)
 
     return img.resize((width, height), Image.Resampling.LANCZOS)
 
-def ease_in_out(x):
-    return 0.5 * (1 - math.cos(math.pi * x))
+def spring_out(x):
+    """Natural snappy spring with subtle ~2.5% overshoot and smooth settle."""
+    if x <= 0.0: return 0.0
+    if x >= 1.0: return 1.0
+    return 1.0 - math.exp(-6.5 * x) * math.cos(3.8 * math.pi * x * 0.52)
+
+def ease_in_back(x):
+    """Crisp anticipation + fast snap-in collapse."""
+    c1 = 1.2
+    c3 = c1 + 1.0
+    return 1.0 - (1.0 + c3 * ((x - 1.0) ** 3) + c1 * ((x - 1.0) ** 2)) if x > 0 else 1.0
 
 def build_morph_gif(path, dark=True):
     frames = []
     durations = []
     # Hold collapsed
-    f0 = render_wordmark_frame(720, 200, dark=dark, t=0.0)
-    frames.append(f0); durations.append(900)
-    # Expand
-    for i in range(1, 15):
-        t = ease_in_out(i / 14.0)
-        frames.append(render_wordmark_frame(720, 200, dark=dark, t=t))
-        durations.append(35)
+    frames.append(render_wordmark_frame(720, 200, dark=dark, t=0.0, pulse=1.0))
+    durations.append(850)
+    # Expand with spring + spider micro-pulse
+    n_exp = 22
+    for i in range(1, n_exp + 1):
+        u = i / float(n_exp)
+        t = spring_out(u)
+        pulse = 1.0 + 0.045 * (math.sin(math.pi * u) ** 2)
+        frames.append(render_wordmark_frame(720, 200, dark=dark, t=t, pulse=pulse))
+        durations.append(24)
     # Hold expanded
-    f1 = render_wordmark_frame(720, 200, dark=dark, t=1.0)
-    frames.append(f1); durations.append(1400)
-    # Collapse
-    for i in range(1, 15):
-        t = 1.0 - ease_in_out(i / 14.0)
-        frames.append(render_wordmark_frame(720, 200, dark=dark, t=t))
-        durations.append(35)
+    frames.append(render_wordmark_frame(720, 200, dark=dark, t=1.0, pulse=1.0))
+    durations.append(1450)
+    # Collapse with crisp snap-in
+    n_col = 20
+    for i in range(1, n_col + 1):
+        u = i / float(n_col)
+        t = max(0.0, min(1.02, 1.0 - (u ** 2.1)))
+        pulse = 1.0 - 0.03 * math.sin(math.pi * u)
+        frames.append(render_wordmark_frame(720, 200, dark=dark, t=t, pulse=pulse))
+        durations.append(24)
 
     frames[0].save(path, save_all=True, append_images=frames[1:], duration=durations, loop=0, optimize=True)
 
