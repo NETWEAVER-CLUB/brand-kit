@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NETWEAVER — Complete Brand Identity Kit</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/svg/favicon.svg" />
+  <link rel="apple-touch-icon" href="./assets/png/apple-touch-icon-180.png" />
+  <link rel="manifest" href="./assets/pwa/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./tokens/theme.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--background);
+      color: var(--foreground);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Polarity-aware visibility */
+    [data-theme="dark"] .show-dark,
+    [data-theme="light"] .show-light { display: block !important; }
+    [data-theme="dark"] .show-light,
+    [data-theme="light"] .show-dark { display: none !important; }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--background) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--foreground);
+    }
+    .brand-lockup .mark-img { width: 34px; height: 28px; }
+    .brand-lockup .wordmark {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+    .nav-link {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted-foreground);
+      text-decoration: none;
+      padding: 0.35rem 0.55rem;
+      border-radius: 6px;
+      transition: color 0.15s, background 0.15s;
+    }
+    .nav-link:hover { color: var(--foreground); background: var(--muted); }
+    .btn-pill {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--electric);
+      background: transparent;
+      color: var(--electric-glow);
+      padding: 0.4rem 0.85rem;
+      border-radius: 9999px;
+      transition: all 0.2s ease;
+    }
+    [data-theme="light"] .btn-pill { color: var(--electric); }
+    .btn-pill:hover, .btn-pill.active {
+      background: var(--electric);
+      color: #ffffff;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* Hero */
+    .hero {
+      padding: 4rem 0 3.5rem;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2.25rem;
+      align-items: center;
+    }
+    @media (max-width: 900px) { .hero { grid-template-columns: 1fr; padding: 2.75rem 0; } }
+    .terminal-tag {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--electric-glow);
+      display: inline-block;
+      margin-bottom: 0.8rem;
+    }
+    [data-theme="light"] .terminal-tag { color: var(--electric); }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 5.5vw, 4.5rem);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      margin: 0 0 1rem;
+    }
+    .hero h1 span { color: var(--electric-glow); }
+    [data-theme="light"] .hero h1 span { color: var(--electric); }
+    .hero-sub {
+      max-width: 600px;
+      font-size: 1.02rem;
+      color: var(--muted-foreground);
+      margin: 0 0 1.5rem;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 0.36rem 0.78rem;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--panel-foreground);
+      text-decoration: none;
+    }
+    .pill strong { color: var(--electric-glow); }
+    [data-theme="light"] .pill strong { color: var(--electric); }
+
+    .hero-stage {
+      background: radial-gradient(circle at center, rgba(26, 84, 240, 0.2) 0%, transparent 70%), var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: var(--shadow-card);
+      min-width: 0;
+    }
+    .hero-stage img { width: 100%; max-width: 440px; height: auto; }
+    .hero-stage-caption { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted-foreground); text-align: center; }
+
+    /* Sections */
+    .section { padding: 3.75rem 0; border-bottom: 1px solid var(--border); }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.75rem;
+    }
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--electric-glow);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    [data-theme="light"] .kicker { color: var(--electric); }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin: 0.2rem 0 0;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.35rem;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .card-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted-foreground);
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Section 01: Mark & Construction */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+
+    .construction-box {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--background);
+      min-height: 280px;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+    }
+    .construction-box.grid-on {
+      background-image:
+        linear-gradient(to right, rgba(90, 148, 255, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(90, 148, 255, 0.14) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    .construction-box img { width: min(220px, 100%); height: auto; }
+
+    .stress-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding: 1.15rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--background);
+      margin-top: 1.15rem;
+    }
+    .stress-item { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
+    .stress-item span { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted-foreground); }
+
+    .variants-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+    .variant-tile {
+      border-radius: 12px;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.55rem;
+      border: 1px solid var(--border);
+    }
+    .variant-tile.bg-dark { background: #020618; color: #f8fafc; }
+    .variant-tile.bg-light { background: #ffffff; color: #070e21; border-color: #cbd5e1; }
+    .variant-tile.bg-electric { background: #1a54f0; color: #ffffff; border-color: #5a94ff; }
+    .variant-tile img { width: 74px; height: auto; }
+    .variant-name { font-family: var(--font-mono); font-size: 0.7rem; opacity: 0.85; }
+
+    .dl-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+    .dl-btn {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.38rem 0.72rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--foreground);
+      text-decoration: none;
+      transition: border-color 0.15s;
+    }
+    .dl-btn:hover { border-color: var(--electric); color: var(--electric-glow); }
+
+    /* Section 02: Motion & Morph GIF */
+    .morph-svg { width: 100%; max-width: 680px; height: auto; display: block; margin: 0 auto; }
+    .morph-bracket-left, .morph-bracket-right { transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
+    .morph-letters-left, .morph-letters-right { transition: opacity 0.45s ease 0.15s, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
+    .morph-svg.collapsed .morph-bracket-left { transform: translateX(183px); }
+    .morph-svg.collapsed .morph-bracket-right { transform: translateX(-301px); }
+    .morph-svg.collapsed .morph-letters-left { opacity: 0; transform: translateX(48px); transition: opacity 0.25s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .morph-svg.collapsed .morph-letters-right { opacity: 0; transform: translateX(-48px); transition: opacity 0.25s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .gif-preview { width: 100%; border-radius: 10px; border: 1px solid var(--border); display: block; }
+
+    /* Section 03: Swatches & Type */
+    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap: 1rem; }
+    .swatch {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--panel);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .swatch:hover { transform: translateY(-2px); border-color: var(--electric); }
+    .swatch-color { height: 70px; }
+    .swatch-meta { padding: 0.75rem 0.9rem; font-family: var(--font-mono); font-size: 0.75rem; }
+    .swatch-name { font-weight: 700; }
+    .swatch-hex { color: var(--muted-foreground); margin-top: 0.15rem; display: flex; justify-content: space-between; }
+    .type-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 1.25rem; margin-top: 1.25rem; }
+
+    /* Section 04: Instagram Suite */
+    .ig-phone {
+      background: #020618;
+      color: #f8fafc;
+      border: 1px solid rgba(90, 148, 255, 0.3);
+      border-radius: 16px;
+      padding: 1.35rem;
+      min-width: 0;
+    }
+    .ig-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.1rem; }
+    .ig-avatar {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: #050b22;
+      border: 2px solid #5a94ff;
+      box-shadow: 0 0 20px -4px rgba(26, 84, 240, 0.8);
+      display: grid;
+      place-items: center;
+      padding: 10px;
+      flex-shrink: 0;
+    }
+    .ig-avatar img { width: 100%; height: auto; }
+    .ig-highlights { display: flex; gap: 0.85rem; overflow-x: auto; padding-bottom: 0.85rem; margin-bottom: 0.85rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .hl-item { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; flex-shrink: 0; }
+    .hl-ring {
+      width: 50px; height: 50px; border-radius: 50%;
+      background: #050b22; border: 1.5px solid #5a94ff;
+      display: grid; place-items: center; padding: 8px;
+    }
+    .hl-ring img { width: 100%; height: auto; }
+    .hl-item span { font-family: var(--font-mono); font-size: 0.65rem; color: #90a1b9; }
+
+    .ig-posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+    @media (max-width: 640px) { .ig-posts { grid-template-columns: 1fr; } }
+    .ig-post {
+      aspect-ratio: 4 / 5;
+      border-radius: 10px;
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .ig-post.p1 { background: linear-gradient(160deg, #020618 0%, #0a1b54 65%, #1a54f0 100%); color: #ffffff; }
+    .ig-post.p2 { background: #ffffff; color: #070e21; }
+    .ig-post.p3 { background: linear-gradient(180deg, #050b22 0%, #1447e6 100%); color: #ffffff; }
+    .ig-post-top { display: flex; justify-content: space-between; align-items: center; }
+    .ig-post-top img { width: 26px; height: auto; }
+    .ig-post-tag { font-family: var(--font-mono); font-size: 0.64rem; opacity: 0.85; }
+    .ig-post-title { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; line-height: 1.08; }
+    .ig-post-foot { font-family: var(--font-mono); font-size: 0.64rem; opacity: 0.85; }
+
+    /* Section 05: Merch */
+    .merch-stage {
+      background: #020618;
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: grid;
+      place-items: center;
+      min-height: 190px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .merch-stage.light-checker {
+      background: #0f172b;
+    }
+    .merch-stage img { max-width: 100%; height: auto; }
+
+    /* Section 06: Dev Kit */
+    .browser-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: #0f172b;
+      color: #f8fafc;
+      padding: 0.5rem 0.9rem;
+      border-radius: 10px 10px 0 0;
+      border: 1px solid rgba(255,255,255,0.12);
+      font-size: 0.78rem;
+      max-width: 100%;
+    }
+    pre.code-box {
+      margin: 0;
+      padding: 1rem;
+      border-radius: 10px;
+      background: #020618;
+      color: #cfe0ff;
+      border: 1px solid rgba(90, 148, 255, 0.25);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      max-width: 100%;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-x: auto;
+    }
+
+    footer { padding: 3rem 0 4rem; text-align: center; }
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--electric);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      box-shadow: var(--shadow-glow);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-lockup" href="#top">
+        <img class="mark-img show-dark" src="./assets/svg/netweaver-mark-dark.svg" alt="NetWeaver Mark" />
+        <img class="mark-img show-light" src="./assets/svg/netweaver-mark-light.svg" alt="NetWeaver Mark" />
+        <span class="wordmark">NETWEAVER</span>
+      </a>
+      <nav class="nav-actions">
+        <a class="nav-link" href="#mark">01_mark</a>
+        <a class="nav-link" href="#morph">02_morph</a>
+        <a class="nav-link" href="#system">03_system</a>
+        <a class="nav-link" href="#instagram">04_instagram</a>
+        <a class="nav-link" href="#merch">05_merch</a>
+        <a class="nav-link" href="#dev">06_dev</a>
+        <button class="btn-pill" id="themeToggle" type="button">polarity: dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <span class="terminal-tag">&gt; netweaver.club // 1337 Rabat | UM6P</span>
+        <h1>NETWEAVER<br /><span>BRAND KIT</span></h1>
+        <p class="hero-sub">
+          Complete reusable identity pack built around the closed-saddle <code>&lt;🕷&gt;</code> mark and custom-vector <code>&lt;NET🕷EAVER&gt;</code> logotype—ready for web, React, Instagram, motion GIFs, and campus merch.
+        </p>
+        <div class="pill-row">
+          <span class="pill"><strong>TAGLINE:</strong> LEARN. BUILD. SHIP. REPEAT.</span>
+          <span class="pill"><strong>TYPE:</strong> Space Grotesk + Archivo + JetBrains Mono</span>
+        </div>
+      </div>
+      <div class="hero-stage">
+        <img class="show-dark" src="./assets/svg/netweaver-wordmark-dark.svg" alt="NETWEAVER Wordmark Dark" />
+        <img class="show-light" src="./assets/svg/netweaver-wordmark-light.svg" alt="NETWEAVER Wordmark Light" />
+        <div class="hero-stage-caption">Custom-Vector &lt;NET🕷EAVER&gt; Logotype • Zero Font Dependencies</div>
+      </div>
+    </section>
+
+    <!-- 01: LOGO SUITE & CONSTRUCTION -->
+    <section class="section" id="mark">
+      <div class="section-head">
+        <div>
+          <div class="kicker">01 // Logo Suite &amp; Construction</div>
+          <h2 class="section-title">Mark, Variants &amp; PNG Exports</h2>
+        </div>
+        <button class="btn-pill" id="gridToggle" type="button">grid: off</button>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-label"><span>Closed-Saddle &lt;🕷&gt; Mark</span><span>viewBox 240×200</span></div>
+          <div class="construction-box" id="constructionBox">
+            <img class="show-dark" src="./assets/svg/netweaver-mark-dark.svg" alt="Mark Dark" />
+            <img class="show-light" src="./assets/svg/netweaver-mark-light.svg" alt="Mark Light" />
+          </div>
+          <div class="stress-row">
+            <div class="stress-item">
+              <img class="show-dark" src="./assets/svg/netweaver-mark-dark.svg" width="110" height="92" alt="110px" />
+              <img class="show-light" src="./assets/svg/netweaver-mark-light.svg" width="110" height="92" alt="110px" />
+              <span>110px</span>
+            </div>
+            <div class="stress-item">
+              <img class="show-dark" src="./assets/svg/netweaver-mark-dark.svg" width="48" height="40" alt="48px" />
+              <img class="show-light" src="./assets/svg/netweaver-mark-light.svg" width="48" height="40" alt="48px" />
+              <span>48px</span>
+            </div>
+            <div class="stress-item">
+              <img class="show-dark" src="./assets/svg/netweaver-mark-dark.svg" width="24" height="20" alt="24px" />
+              <img class="show-light" src="./assets/svg/netweaver-mark-light.svg" width="24" height="20" alt="24px" />
+              <span>24px</span>
+            </div>
+            <div class="stress-item">
+              <img class="show-dark" src="./assets/svg/netweaver-mark-dark.svg" width="16" height="13" alt="16px" />
+              <img class="show-light" src="./assets/svg/netweaver-mark-light.svg" width="16" height="13" alt="16px" />
+              <span>16px</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-label"><span>4 Official Polarities</span><span>SVG + PNG</span></div>
+          <div class="variants-grid">
+            <div class="variant-tile bg-dark">
+              <img src="./assets/svg/netweaver-mark-dark.svg" alt="Dark" />
+              <span class="variant-name">Dark (#5a94ff)</span>
+            </div>
+            <div class="variant-tile bg-light">
+              <img src="./assets/svg/netweaver-mark-light.svg" alt="Light" />
+              <span class="variant-name">Light (#1a54f0)</span>
+            </div>
+            <div class="variant-tile bg-electric">
+              <img src="./assets/svg/netweaver-mark-mono-white.svg" alt="Mono White" />
+              <span class="variant-name">Mono White</span>
+            </div>
+            <div class="variant-tile bg-light">
+              <img src="./assets/svg/netweaver-mark-mono-dark.svg" alt="Mono Dark" />
+              <span class="variant-name">Mono Dark</span>
+            </div>
+          </div>
+          <div class="dl-row">
+            <a class="dl-btn" href="./assets/svg/netweaver-mark-dark.svg" download>mark-dark.svg</a>
+            <a class="dl-btn" href="./assets/svg/netweaver-wordmark-dark.svg" download>wordmark-dark.svg</a>
+            <a class="dl-btn" href="./assets/svg/netweaver-wordmark-light.svg" download>wordmark-light.svg</a>
+            <a class="dl-btn" href="./assets/png/avatar-1080.png" download>avatar-1080.png</a>
+            <a class="dl-btn" href="./assets/png/wordmark-dark-1440.png" download>wordmark-1440.png</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02: MOTION & GIF MORPH -->
+    <section class="section" id="morph">
+      <div class="section-head">
+        <div>
+          <div class="kicker">02 // Motion &amp; GIF Morph</div>
+          <h2 class="section-title">&lt;🕷&gt; &harr; &lt;NET🕷EAVER&gt;</h2>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button class="btn-pill active" id="morphToggleBtn" type="button">state: expanded</button>
+          <a class="dl-btn" href="./assets/motion/netweaver-morph-dark.gif" download>morph-dark.gif</a>
+          <a class="dl-btn" href="./assets/motion/netweaver-morph-light.gif" download>morph-light.gif</a>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-label"><span>Interactive Vector Morph</span><span>1:1 Rail</span></div>
+          <svg class="morph-svg" id="morphSvg" viewBox="0 0 720 200" fill="none" aria-label="Interactive Morph">
+            <polygon class="morph-bracket-left" points="54,60 18,96 54,132 54,117 33,96 54,75" fill="currentColor"/>
+            <g class="morph-letters-left" fill="currentColor">
+              <path d="M70 132 V60 H81 L106 112 V60 H116 V132 H105 L80 80 V132 Z"/>
+              <path d="M128 60 H172 V70 H138 V91 H166 V101 H138 V122 H172 V132 H128 Z"/>
+              <path d="M184 60 H232 V70 H213 V132 H203 V70 H184 Z"/>
+            </g>
+            <g transform="translate(181, 0)">
+              <polygon points="74,36 65,44 65,78 95,96 65,114 65,148 74,156 74,120 105,96 74,72" fill="var(--electric-glow)"/>
+              <polygon points="166,36 175,44 175,78 145,96 175,114 175,148 166,156 166,120 135,96 166,72" fill="var(--electric-glow)"/>
+              <polygon points="82,38 91,38 91,68 158,118 158,154 149,154 149,124 82,74" fill="currentColor"/>
+              <polygon points="158,38 149,38 149,68 82,118 82,154 91,154 91,124 158,74" fill="currentColor"/>
+              <polygon points="82,38 82,34 103,13 103,26 91,38" fill="var(--electric-glow)"/>
+              <polygon points="158,38 158,34 137,13 137,26 149,38" fill="var(--electric-glow)"/>
+              <polygon points="82,154 82,158 103,179 103,166 91,154" fill="var(--electric-glow)"/>
+              <polygon points="158,154 158,158 137,179 137,166 149,154" fill="var(--electric-glow)"/>
+              <polygon points="116,92 104,76 104,52 111,42 111,73 120,86 120,92" fill="currentColor"/>
+              <polygon points="124,92 136,76 136,52 129,42 129,73 120,86 120,92" fill="currentColor"/>
+              <polygon points="111,51 120,48 129,51 129,57 120,54 111,57" fill="var(--electric-glow)"/>
+              <polygon points="120,111 129,120 129,146 120,155 111,146 111,120" fill="var(--electric-glow)"/>
+              <polygon points="114,98 100,115 100,151 114,165 117,158 107,148 107,118 120,105 133,118 133,148 123,158 126,165 140,151 140,115 126,98" fill="currentColor"/>
+            </g>
+            <g class="morph-letters-right" fill="currentColor">
+              <path d="M370 60 H414 V70 H380 V91 H408 V101 H380 V122 H414 V132 H370 Z"/>
+              <path fill-rule="evenodd" d="M426 132 L442 60 H458 L474 132 H463 L459 113 H441 L437 132 Z M443 103 H457 L450 72 Z"/>
+              <path d="M486 60 H497 L510 118 L523 60 H534 L517 132 H503 Z"/>
+              <path d="M546 60 H590 V70 H556 V91 H584 V101 H556 V122 H590 V132 H546 Z"/>
+              <path fill-rule="evenodd" d="M602 60 H638 L648 70 V91 L638 100 L650 132 H638 L627 102 H612 V132 H602 Z M612 70 V92 H634 L638 88 V74 L634 70 Z"/>
+            </g>
+            <polygon class="morph-bracket-right" points="666,60 702,96 666,132 666,117 687,96 666,75" fill="currentColor"/>
+          </svg>
+        </div>
+
+        <div class="card">
+          <div class="card-label"><span>Exported Looping GIF</span><span>720×200</span></div>
+          <img class="gif-preview show-dark" src="./assets/motion/netweaver-morph-dark.gif" alt="Morph GIF Dark" />
+          <img class="gif-preview show-light" src="./assets/motion/netweaver-morph-light.gif" alt="Morph GIF Light" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 03: COLOR & TYPOGRAPHY SYSTEM -->
+    <section class="section" id="system">
+      <div class="section-head">
+        <div>
+          <div class="kicker">03 // Color &amp; Typography</div>
+          <h2 class="section-title">Design System Tokens</h2>
+        </div>
+        <span class="pill">Click any swatch to copy hex</span>
+      </div>
+
+      <div class="swatch-grid">
+        <div class="swatch" data-hex="#1a54f0"><div class="swatch-color" style="background:#1a54f0;"></div><div class="swatch-meta"><div class="swatch-name">Electric Cobalt</div><div class="swatch-hex"><span>#1a54f0</span><span>LIGHT</span></div></div></div>
+        <div class="swatch" data-hex="#5a94ff"><div class="swatch-color" style="background:#5a94ff;"></div><div class="swatch-meta"><div class="swatch-name">Electric Glow</div><div class="swatch-hex"><span>#5a94ff</span><span>DARK</span></div></div></div>
+        <div class="swatch" data-hex="#020618"><div class="swatch-color" style="background:#020618;"></div><div class="swatch-meta"><div class="swatch-name">Void Navy</div><div class="swatch-hex"><span>#020618</span><span>BG</span></div></div></div>
+        <div class="swatch" data-hex="#050b22"><div class="swatch-color" style="background:#050b22;"></div><div class="swatch-meta"><div class="swatch-name">Panel Navy</div><div class="swatch-hex"><span>#050b22</span><span>PANEL</span></div></div></div>
+        <div class="swatch" data-hex="#070e21"><div class="swatch-color" style="background:#070e21;"></div><div class="swatch-meta"><div class="swatch-name">Ink Dark</div><div class="swatch-hex"><span>#070e21</span><span>TEXT</span></div></div></div>
+        <div class="swatch" data-hex="#ffffff"><div class="swatch-color" style="background:#ffffff; border-bottom:1px solid #e2e8f0;"></div><div class="swatch-meta"><div class="swatch-name">Crisp White</div><div class="swatch-hex"><span>#ffffff</span><span>LIGHT BG</span></div></div></div>
+      </div>
+
+      <div class="type-grid">
+        <div class="card">
+          <div class="card-label"><span>Headlines // Space Grotesk</span><span>700 Bold</span></div>
+          <div class="nw-font-display" style="font-size:2rem;">Learn. Build. Ship. Repeat.</div>
+        </div>
+        <div class="card">
+          <div class="card-label"><span>Body &amp; UI // Archivo</span><span>400–800</span></div>
+          <div style="font-size:0.96rem; color:var(--muted-foreground);">Student-led web development &amp; solutions collective at 1337 Rabat | UM6P.</div>
+        </div>
+        <div class="card">
+          <div class="card-label"><span>Terminal // JetBrains Mono</span><span>400–700</span></div>
+          <div class="nw-font-mono" style="font-size:0.9rem; color:var(--electric-glow);">&gt; cat manifesto.txt<br />$ netweaver --ship</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04: INSTAGRAM SUITE -->
+    <section class="section" id="instagram">
+      <div class="section-head">
+        <div>
+          <div class="kicker">04 // Instagram Suite (@netweaver.club)</div>
+          <h2 class="section-title">Avatar, Highlights &amp; Feed</h2>
+        </div>
+        <a class="dl-btn" href="./assets/png/avatar-1080.png" download>avatar-1080.png</a>
+      </div>
+
+      <div class="ig-phone">
+        <div class="ig-header">
+          <div class="ig-avatar"><img src="./assets/svg/netweaver-mark-dark.svg" alt="@netweaver.club" /></div>
+          <div>
+            <div style="font-weight:700; font-size:1.05rem;">@netweaver.club</div>
+            <div style="font-family:var(--font-mono); font-size:0.75rem; color:#90a1b9;">
+              Learn. Build. Ship. Repeat.<br />Web dev club • 1337 Rabat | UM6P
+            </div>
+          </div>
+        </div>
+
+        <div class="ig-highlights">
+          <div class="hl-item"><div class="hl-ring"><img src="./assets/svg/netweaver-mark-dark.svg" alt="Workshops" /></div><span>Workshops</span></div>
+          <div class="hl-item"><div class="hl-ring"><img src="./assets/svg/netweaver-spider-bare-dark.svg" alt="Hackathons" /></div><span>Hackathons</span></div>
+          <div class="hl-item"><div class="hl-ring"><img src="./assets/svg/netweaver-mark-mono-white.svg" alt="Projects" /></div><span>Projects</span></div>
+          <div class="hl-item"><div class="hl-ring"><img src="./assets/svg/netweaver-mark-dark.svg" alt="Team" /></div><span>Team</span></div>
+          <div class="hl-item"><div class="hl-ring"><img src="./assets/svg/netweaver-spider-bare-dark.svg" alt="1337" /></div><span>1337 Rabat</span></div>
+        </div>
+
+        <div class="ig-posts">
+          <div class="ig-post p1">
+            <div class="ig-post-top"><img src="./assets/svg/netweaver-mark-dark.svg" alt="Mark" /><span class="ig-post-tag">WORKSHOP #01</span></div>
+            <div class="ig-post-title">Next.js &amp; 3D WebGL</div>
+            <div class="ig-post-foot">&gt; THU 18:30 • 1337 RABAT</div>
+          </div>
+          <div class="ig-post p2">
+            <div class="ig-post-top"><img src="./assets/svg/netweaver-mark-light.svg" alt="Mark" /><span class="ig-post-tag">HACKATHON</span></div>
+            <div class="ig-post-title">24H Ship Challenge</div>
+            <div class="ig-post-foot">&gt; BUILD_TO_SHIP()</div>
+          </div>
+          <div class="ig-post p3">
+            <div class="ig-post-top"><img src="./assets/svg/netweaver-mark-mono-white.svg" alt="Mark" /><span class="ig-post-tag">REELS COVER</span></div>
+            <div class="ig-post-title">Inside 1337 Clusters</div>
+            <div class="ig-post-foot">&gt; @NETWEAVER.CLUB</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05: PHYSICAL MERCH & PRINT -->
+    <section class="section" id="merch">
+      <div class="section-head">
+        <div>
+          <div class="kicker">05 // Physical Merch &amp; Print</div>
+          <h2 class="section-title">Stickers &amp; Hoodie Artwork</h2>
+        </div>
+        <span class="pill">Print-ready vector SVGs in assets/merch/</span>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-label"><span>Die-Cut Laptop Stickers</span><a class="dl-btn" href="./assets/merch/sticker-diecut-spider.svg" download>spider.svg</a></div>
+          <div class="merch-stage light-checker" style="gap:1.25rem;">
+            <img src="./assets/merch/sticker-diecut-spider.svg" width="140" alt="Die-cut Spider Sticker" />
+            <img src="./assets/merch/sticker-diecut-wordmark.svg" width="320" alt="Die-cut Wordmark Sticker" />
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-label"><span>Dark Hoodie Chest &amp; Back Print</span><a class="dl-btn" href="./assets/merch/hoodie-back-print.svg" download>back-print.svg</a></div>
+          <div class="merch-stage" style="gap:1.25rem;">
+            <img src="./assets/merch/hoodie-front-chest.svg" width="110" alt="Hoodie Front Chest" />
+            <img src="./assets/merch/hoodie-back-print.svg" width="340" alt="Hoodie Back Print" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06: COMPLETE WEB & REACT DEV KIT -->
+    <section class="section" id="dev">
+      <div class="section-head">
+        <div>
+          <div class="kicker">06 // Complete Web &amp; React Dev Kit</div>
+          <h2 class="section-title">React, Tailwind v4 &amp; PWA</h2>
+        </div>
+        <span class="pill">tokens/NetWeaverLogo.tsx + NetWeaverMorph.tsx</span>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-label"><span>React Components &amp; PWA Tab</span><span>favicon.svg</span></div>
+          <div class="browser-tab">
+            <img src="./assets/svg/favicon.svg" width="16" height="16" alt="Favicon" />
+            <span>NetWeaver Club — 1337 Rabat</span>
+          </div>
+          <pre class="code-box" style="border-top-left-radius:0;">import { NetWeaverLogo } from './tokens/NetWeaverLogo';
+import { NetWeaverMorph } from './tokens/NetWeaverMorph';
+
+&lt;NetWeaverLogo kind="mark" variant="dark" size={48} /&gt;
+&lt;NetWeaverMorph expanded={isHovered} variant="dark" width={480} /&gt;</pre>
+        </div>
+
+        <div class="card">
+          <div class="card-label"><span>Tailwind v4 @theme Preset</span><span>tailwind-v4-theme.css</span></div>
+          <pre class="code-box">@theme {
+  --color-electric: #1a54f0;
+  --color-electric-glow: #5a94ff;
+  --color-void-navy: #020618;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Archivo", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p class="nw-font-mono" style="font-size:0.82rem; color:var(--muted-foreground);">
+        NETWEAVER — Complete Brand Identity Kit • 1337 Rabat | UM6P
+      </p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast">Copied to clipboard</div>
+
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      themeToggle.textContent = `polarity: ${next}`;
+    });
+
+    const gridToggle = document.getElementById('gridToggle');
+    const constructionBox = document.getElementById('constructionBox');
+    gridToggle.addEventListener('click', () => {
+      const active = constructionBox.classList.toggle('grid-on');
+      gridToggle.classList.toggle('active', active);
+      gridToggle.textContent = active ? 'grid: on' : 'grid: off';
+    });
+
+    const morphSvg = document.getElementById('morphSvg');
+    const morphToggleBtn = document.getElementById('morphToggleBtn');
+    morphToggleBtn.addEventListener('click', () => {
+      const collapsed = morphSvg.classList.toggle('collapsed');
+      morphToggleBtn.textContent = collapsed ? 'state: collapsed' : 'state: expanded';
+    });
+
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    document.querySelectorAll('.swatch').forEach((el) => {
+      el.addEventListener('click', async () => {
+        const hex = el.getAttribute('data-hex');
+        try {
+          await navigator.clipboard.writeText(hex);
+          toast.textContent = `Copied ${hex}`;
+        } catch {
+          toast.textContent = hex;
+        }
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 1600);
+      });
+    });
+  </script>
+</body>
+</html>

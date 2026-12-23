@@ -1,0 +1,57 @@
+:root {
+  /* Brand Core */
+  --electric: #1a54f0;
+  --electric-glow: #5a94ff;
+  --deep-accent: #1447e6;
+
+  /* Light Polarity (Default) */
+  --background: #ffffff;
+  --foreground: #070e21;
+  --ink: #070e21;
+  --panel: #f8fafc;
+  --panel-foreground: #070e21;
+  --card: #ffffff;
+  --muted: #f1f5f9;
+  --muted-foreground: #62748e;
+  --border: #e2e8f0;
+  --destructive: #e40014;
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-sans: 'Archivo', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Effects */
+  --shadow-glow: 0 0 40px -5px rgba(26, 84, 240, 0.6);
+  --shadow-card: 0 12px 32px -12px rgba(7, 14, 33, 0.12);
+}
+
+.dark,
+[data-theme="dark"] {
+  --background: #020618;
+  --foreground: #f8fafc;
+  --ink: #f8fafc;
+  --panel: #050b22;
+  --panel-foreground: #f1f5fc;
+  --card: #0f172b;
+  --muted: #0f172b;
+  --muted-foreground: #90a1b9;
+  --border: rgba(255, 255, 255, 0.1);
+  --destructive: #ff6568;
+  --shadow-card: 0 20px 50px -15px rgba(2, 6, 24, 0.9);
+}
+
+.nw-glow {
+  box-shadow: var(--shadow-glow);
+}
+
+.nw-font-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.nw-font-mono {
+  font-family: var(--font-mono);
+}

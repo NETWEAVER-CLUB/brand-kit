@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  --color-electric: #1a54f0;
+  --color-electric-glow: #5a94ff;
+  --color-deep-accent: #1447e6;
+  --color-void-navy: #020618;
+  --color-panel-navy: #050b22;
+  --color-card-navy: #0f172b;
+  --color-ink: #070e21;
+
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Archivo", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --shadow-glow: 0 0 40px -5px rgba(26, 84, 240, 0.6);
+}
