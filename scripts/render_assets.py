@@ -45,20 +45,20 @@ LETTERS_LEFT = [
 
 LETTERS_RIGHT = [
     [(370,60),(414,60),(414,70),(380,70),(380,91),(408,91),(408,101),(380,101),(380,122),(414,122),(414,132),(370,132)], # E
-    # A (left leg, right leg, crossbar)
-    [(426,132),(442,60),(458,60),(441,132)],
-    [(442,60),(458,60),(474,132),(463,132)],
-    [(438,103),(462,103),(464,113),(436,113)],
+    # A (exact symmetric 11px legs + crossbar matching SVG)
+    [(426,132),(442,60),(450,60),(450,72),(437,132)],
+    [(450,60),(458,60),(474,132),(463,132),(450,72)],
+    [(441,103),(459,103),(461,113),(439,113)],
     # V
     [(486,60),(497,60),(510,118),(523,60),(534,60),(517,132),(503,132)],
     # E
     [(546,60),(590,60),(590,70),(556,70),(556,91),(584,91),(584,101),(556,101),(556,122),(590,122),(590,132),(546,132)],
-    # R (stem, top bar, right bowl, bottom bar, diagonal leg)
+    # R (clean stem, top bar, right bowl, mid bar, leg)
     [(602,60),(612,60),(612,132),(602,132)],
     [(612,60),(638,60),(648,70),(612,70)],
-    [(638,60),(648,70),(648,91),(638,100),(638,70)],
+    [(638,68),(648,70),(648,91),(638,94)],
     [(612,92),(646,92),(638,102),(612,102)],
-    [(625,100),(637,100),(650,132),(638,132)],
+    [(626,100),(638,100),(650,132),(638,132)],
 ]
 
 def xform(pts, scale, dx=0, dy=0, pulse=1.0, cx=301.0, cy=96.0):
@@ -111,20 +111,31 @@ def render_wordmark_frame(width, height, dark=True, t=1.0, pulse=1.0):
     bx_l = (1.0 - t) * 183.0
     bx_r = -(1.0 - t) * 301.0
 
-    # Strict bracket-synced shutter mask [clip_l, clip_r]
-    clip_l = int(round((54.0 + bx_l) * scale))
-    clip_r = int(round((666.0 + bx_r) * scale))
-    if clip_r > clip_l + 2 and t > 0.03:
+    # Chevron < ... > polygon mask hidden directly underneath the < and > bracket strokes
+    bx_l_clamped = bx_l
+    bx_r_clamped = bx_r
+    if t > 0.03:
         letter_layer = Image.new("RGB", (w, h), bg)
         ldraw = ImageDraw.Draw(letter_layer)
-        slide_l = (1.0 - t) * 32.0
-        slide_r = -(1.0 - t) * 32.0
+        slide_l = max(0.0, 1.0 - t) * 28.0
+        slide_r = -max(0.0, 1.0 - t) * 28.0
         for pts in LETTERS_LEFT:
             ldraw.polygon(xform(pts, scale, slide_l, dy), fill=struct)
         for pts in LETTERS_RIGHT:
             ldraw.polygon(xform(pts, scale, slide_r, dy), fill=struct)
-        cropped = letter_layer.crop((max(0, clip_l), 0, min(w, clip_r), h))
-        img.paste(cropped, (max(0, clip_l), 0))
+
+        mask = Image.new("L", (w, h), 0)
+        mdraw = ImageDraw.Draw(mask)
+        chevron_poly = [
+            (54.0 + bx_l_clamped, 56.0),
+            (26.0 + bx_l_clamped, 96.0),
+            (54.0 + bx_l_clamped, 136.0),
+            (666.0 + bx_r_clamped, 136.0),
+            (694.0 + bx_r_clamped, 96.0),
+            (666.0 + bx_r_clamped, 56.0),
+        ]
+        mdraw.polygon(xform(chevron_poly, scale, 0.0, dy), fill=255)
+        img.paste(letter_layer, (0, 0), mask)
 
     draw = ImageDraw.Draw(img)
     # Spider anchored at (301, 96) with optional micro-pulse
